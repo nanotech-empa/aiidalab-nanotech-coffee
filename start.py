@@ -6,7 +6,7 @@ def get_start_widget(appbase, jupbase, notebase):
         f"""
     <div align="center">
         <a href="{appbase}/coffee.ipynb" target="_blank">
-            <img src="https://github.com/nanotech-empa/aiidalab-nanotech-coffee/blob/main/logo.jpg?raw=true" height="120px" width=243px">
+            <img src="https://github.com/nanotech-empa/aiidalab-nanotech-coffee/blob/main/logo.jpg?raw=true" alt="Open nanotech@coffee" height="120" width="243">
         </a>
     </div>"""
     )
