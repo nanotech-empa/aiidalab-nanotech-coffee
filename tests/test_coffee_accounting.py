@@ -1,10 +1,29 @@
 """Small, hand-calculated ledgers; no AiiDA profile or database writes."""
 
 from datetime import datetime
+from types import SimpleNamespace
 
 import pytest
 
-from coffee_accounting import calculate_ledger, departure_balances
+from coffee_accounting import calculate_ledger, departure_balances, member_record
+
+
+@pytest.mark.parametrize("extra, expected", [
+    ({}, "original@example.org"),
+    ({"email": "current@example.org"}, "current@example.org"),
+])
+def test_member_record_prefers_email_extra(extra, expected):
+    attributes = {"name": "Member", "email": "original@example.org"}
+    extras = {"coeff": 1, **extra}
+    node = SimpleNamespace(
+        pk=42, uuid="member-uuid", get_dict=lambda: attributes,
+        base=SimpleNamespace(extras=SimpleNamespace(all=extras)),
+    )
+    record = member_record(node)
+    assert record["email"] == expected
+    assert attributes["email"] == "original@example.org"
+    assert record["extras"] == {"coeff": 1, **extra}
+    assert (record["name"], record["pk"], record["uuid"]) == ("Member", 42, "member-uuid")
 
 
 def timestamp(day):

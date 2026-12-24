@@ -11,6 +11,17 @@ import re
 import numpy as np
 
 
+def member_record(node):
+    """Read the current contact address without changing the stored member."""
+    attributes = node.get_dict()
+    extras = node.base.extras.all
+    email = extras.get("email", attributes.get("email", ""))
+    return dict(
+        attributes, uuid=node.uuid, pk=node.pk, extras=extras,
+        email=email.strip() if isinstance(email, str) else "",
+    )
+
+
 def record_date(value):
     """Convert stored local timestamps or dates to a calendar date."""
     if isinstance(value, datetime):
